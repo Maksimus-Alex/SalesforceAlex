@@ -7,14 +7,21 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class AccountListPage extends BasePage {
 
-    public final String BASE_URL = "https://tms9-dev-ed.develop.lightning." +
-            "force.com/lightning/r/Account/001WU00001DkuBNYAZ/view";
+    public final String BASE_URL = "https://tms9-dev-ed.develop.lightning.force.com/lightning/o/Account/new?";
+
 
     public AccountListPage(WebDriver driver) {
         super(driver);
     }
 
-    public void isPageOpened() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.forceToastMessage")));
+    public AccountListPage open(){
+        driver.get(BASE_URL);
+        return this;
     }
+
+    public NewAccountModule isPageOpened() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//lightning-button/button ")));
+        return new NewAccountModule(driver);
+    }
+
 }

@@ -1,5 +1,6 @@
 package pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import wrappers.Checkbox;
 import wrappers.Input;
@@ -12,7 +13,7 @@ public class NewAccountModule extends BasePage {
         super(driver);
     }
 
-    public void createAccount(String name, String phone, String fax, String rating, String namber,
+    public NewAccountModule createAccount(String name, String phone, String fax, String rating, String namber,
                               String type, String industry, String ownership, String site,
                               String Bstreet, String Sstreet) {
         new Input(driver, "Account Name").write(name);
@@ -28,6 +29,12 @@ public class NewAccountModule extends BasePage {
         new TextArea(driver, "Shipping Street").write(Sstreet);
         new Checkbox(driver, "VIP Client").findAndMark();
         new Checkbox(driver, "TeachMeSkills").findAndMark();
+        return this;
+    }
+
+    public AccountPage clickButton(){
+        driver.findElement(By.xpath("//*[@name = 'SaveEdit']")).click();
+        return new AccountPage(driver);
     }
 
 }
