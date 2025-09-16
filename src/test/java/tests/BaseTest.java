@@ -1,0 +1,81 @@
+package tests;
+
+import io.qameta.allure.Owner;
+import jdk.jfr.Description;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.testng.ITestResult;
+import org.testng.annotations.*;
+import pages.*;
+import steps.AccountStep;
+import steps.LoginStep;
+
+import java.time.Duration;
+import java.util.HashMap;
+
+import static tests.AllureUtils.takeScreenshot;
+
+// testNG - это тестовый набор
+@Listeners(TestListener.class)
+
+public class BaseTest {
+    WebDriver driver;
+    NewAccountModule newAccountModule;
+    LoginPage loginPage;
+    AccountListPage accountListPage;
+    MainPage mainPage;
+    AccountPage accountPage;
+    AccountStep accountStep;
+    LoginStep loginStep;
+
+    @Parameters({"browser"})
+    @BeforeMethod(description = "Настройка браузера", alwaysRun = true)
+    @Description("Авторизация")
+    @Owner("Maksim Aliakseichyk")
+    public void setup(@Optional("chrome") String browser) {
+        if (browser.equalsIgnoreCase("chrome")) {
+            ChromeOptions options = new ChromeOptions();
+            HashMap<String, Object> chromePrefs = new HashMap<>();
+            chromePrefs.put("credentials_enable_service", false);
+            chromePrefs.put("profile.password_manager_enabled", false);
+            options.setExperimentalOption("prefs", chromePrefs);
+            options.addArguments("--incognito");
+            options.addArguments("--disable-notifications");
+            options.addArguments("--disable-popup-blocking");
+            options.addArguments("--disable-infobars");
+            driver = new ChromeDriver(options);
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+            driver.manage().window().maximize();
+
+        } else if (browser.equalsIgnoreCase("firefox")) {
+            driver = new FirefoxDriver();
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+            driver.manage().window().maximize();
+        }
+        loginPage = new LoginPage(driver);
+        newAccountModule = new NewAccountModule(driver);
+        accountListPage = new AccountListPage(driver);
+        mainPage = new MainPage(driver);
+        accountPage = new AccountPage(driver);
+        accountStep = new AccountStep(driver);
+        loginStep = new LoginStep(driver);
+    }
+
+    @AfterMethod
+    public void tearDown(ITestResult result) {
+        if (ITestResult.FAILURE == result.getStatus()) {
+            takeScreenshot(driver);
+        }
+    }
+
+    public void clickJS(WebElement element) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("argument[0].clcik();", element);
+    }
+
+}
