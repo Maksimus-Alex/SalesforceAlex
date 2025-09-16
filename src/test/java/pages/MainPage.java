@@ -11,6 +11,11 @@ public class MainPage extends BasePage {
         super(driver);
     }
 
+    @Override
+    public BasePage open() {
+        return null;
+    }
+
     @Step("Открытие MainPage")
     public MainPage isPageOpened() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".photoContainer")));

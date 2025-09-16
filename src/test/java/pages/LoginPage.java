@@ -1,14 +1,17 @@
 package pages;
 
 import io.qameta.allure.Step;
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import tests.AllureUtils;
 
 import java.time.Duration;
-
+@Log4j2
 public class LoginPage extends BasePage {
 
     private final By USERNAME_INPUT = By.id("username");
@@ -22,6 +25,17 @@ public class LoginPage extends BasePage {
     @Step("Открыть сайт")
     public LoginPage open() {
         driver.get(BASE_URL);// метод который открывает наш сайт
+        return this;
+    }
+
+    @Override
+    public LoginPage isPageOpened() {
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(USERNAME_INPUT));
+        } catch (TimeoutException e) {
+            log.error(e.getMessage());
+            Assert.fail("Page isn't opened");
+        }
         return this;
     }
 

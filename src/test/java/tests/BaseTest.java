@@ -12,6 +12,8 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 import pages.*;
+import steps.AccountStep;
+import steps.LoginStep;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -28,6 +30,8 @@ public class BaseTest {
     AccountListPage accountListPage;
     MainPage mainPage;
     AccountPage accountPage;
+    AccountStep accountStep;
+    LoginStep loginStep;
 
     @Parameters({"browser"})
     @BeforeMethod(description = "Настройка браузера", alwaysRun = true)
@@ -58,6 +62,8 @@ public class BaseTest {
         accountListPage = new AccountListPage(driver);
         mainPage = new MainPage(driver);
         accountPage = new AccountPage(driver);
+        accountStep = new AccountStep(driver);
+        loginStep = new LoginStep(driver);
     }
 
     @AfterMethod
@@ -72,13 +78,4 @@ public class BaseTest {
         js.executeScript("argument[0].clcik();", element);
     }
 
-    public void waitForPageLoaded() {
-        new ExpectedCondition<Boolean>() {
-            public Boolean apply(WebDriver driver) {
-                return ((JavascriptExecutor) driver)
-                        .executeScript("return document.readyState")
-                        .toString().equals("complete");
-            }
-        };
-    }
 }

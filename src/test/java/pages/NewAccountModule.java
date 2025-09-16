@@ -1,5 +1,7 @@
 package pages;
 
+import dto.Account;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import wrappers.Checkbox;
@@ -13,20 +15,29 @@ public class NewAccountModule extends BasePage {
         super(driver);
     }
 
-    public NewAccountModule createAccount(String name, String phone, String fax, String rating, String namber,
-                              String type, String industry, String ownership, String site,
-                              String Bstreet, String Sstreet) {
-        new Input(driver, "Account Name").write(name);
-        new Input(driver, "Phone").write(phone);
-        new Input(driver, "Fax").write(fax);
-        new Input(driver, "Account Number").write(namber);
-        new Input(driver, "Account Site").write(site);
-        new PickList(driver, "Rating").select(rating);
-        new PickList(driver, "Type").select(type);
-        new PickList(driver, "Industry").select(industry);
-        new PickList(driver, "Ownership").select(ownership);
-        new TextArea(driver, "Billing Street").write(Bstreet);
-        new TextArea(driver, "Shipping Street").write(Sstreet);
+    @Override
+    public BasePage open() {
+        return null;
+    }
+
+    @Override
+    public BasePage isPageOpened() {
+        return null;
+    }
+
+    @Step("Заполнение строк")
+    public NewAccountModule createAccount(Account account) {
+        new Input(driver, "Account Name").write(account.getName());
+        new Input(driver, "Phone").write(account.getPhone());
+        new Input(driver, "Fax").write(account.getFax());
+        new Input(driver, "Account Number").write(account.getNamber());
+        new Input(driver, "Account Site").write(account.getSite());
+        new PickList(driver, "Rating").select(account.getRating());
+        new PickList(driver, "Type").select(account.getType());
+        new PickList(driver, "Industry").select(account.getIndustry());
+        new PickList(driver, "Ownership").select(account.getOwnership());
+        new TextArea(driver, "Billing Street").write(account.getBstreet());
+        new TextArea(driver, "Shipping Street").write(account.getSstreet());
         new Checkbox(driver, "VIP Client").findAndMark();
         new Checkbox(driver, "TeachMeSkills").findAndMark();
         return this;

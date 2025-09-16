@@ -15,6 +15,12 @@ public class AccountPage extends BasePage {
         super(driver);
     }
 
+    @Override
+    public BasePage open() {
+        return null;
+    }
+
+    @Override
     public AccountPage isPageOpened() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(MESSAGE));
         return this;

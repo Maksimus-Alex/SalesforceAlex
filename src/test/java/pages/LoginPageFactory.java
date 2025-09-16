@@ -26,11 +26,19 @@ public class LoginPageFactory extends BasePage {
         PageFactory.initElements(driver, this);
     }
 
-    public void open() {
+    @Step("Открытие страницы ")
+    public BasePage open() {
         driver.get(BASE_URL);
         wait.until(ExpectedConditions.visibilityOf(loginButton));
+        return null;
     }
 
+    @Override
+    public BasePage isPageOpened() {
+        return null;
+    }
+
+    @Step("Вход в магазин SauceDemo ")
     public void login(String user, String password) {
         userNameField.sendKeys(user);
         passwordField.sendKeys(password);
